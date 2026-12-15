@@ -142,3 +142,8 @@ form label{display:grid;gap:7px;font-weight:800;color:var(--forest);font-size:14
   .tx .amount{grid-column:2}
   .dialog-actions .btn{flex:1}
 }
+
+/* Sudah terpasang di layar utama: tombol Pasang tidak perlu tampil. */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  .install-btn { display: none !important; }
+}
