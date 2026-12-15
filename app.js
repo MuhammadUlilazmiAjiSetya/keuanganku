@@ -9,6 +9,13 @@ const CATEGORIES = {
         "Belanja", "Hiburan", "Kesehatan", "Lainnya"]
 };
 
+const CATEGORY_ICONS = {
+  "Uang Bulanan": "💸", "Kerja / Freelance": "💼", "Hadiah": "🎁",
+  "Makan": "🍜", "Transport": "🚌", "Kuliah": "🎓",
+  "Kos / Tempat Tinggal": "🏠", "Pulsa / Internet": "📱",
+  "Belanja": "🛍️", "Hiburan": "🎮", "Kesehatan": "💊", "Lainnya": "🧾"
+};
+
 let state = loadState();
 let currentMonth = monthKey(new Date());
 let formType = "out";
@@ -81,7 +88,7 @@ function render() {
   $("statIn").textContent = fmtRp(masuk);
   $("statOut").textContent = fmtRp(keluar);
   $("statBalance").textContent = fmtRp(sisa);
-  $("statBalance").style.color = sisa < 0 ? "var(--red)" : "var(--navy)";
+  $("statBalance").style.color = sisa < 0 ? "#fecaca" : "#ffffff";
 
   renderBudget(keluar);
   renderCategories(list);
@@ -150,7 +157,7 @@ function renderList(list) {
     }
     html += `
       <article class="tx ${t.type}">
-        <div class="sign">${t.type === "in" ? "+" : "−"}</div>
+        <div class="sign">${CATEGORY_ICONS[t.category] || "🧾"}</div>
         <div>
           <h3>${escapeHtml(t.notes || t.category)}</h3>
           <div class="meta">${escapeHtml(t.category)}${t.notes ? "" : ""}</div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b2a5b">
+  <meta name="theme-color" content="#064e3b">
   <meta name="description" content="Catat uang bulanan, pemasukan, dan pengeluaran dengan simpel.">
   <title>KeuanganKu — Catatan Keuangan Bulanan</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -25,9 +25,14 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Halo, Muhammad</p>
-      <h1>Uang bulananmu, tercatat tanpa ribet.</h1>
-      <p>Cukup catat uang masuk dan uang keluar. Sisanya biar KeuanganKu yang hitung.</p>
+      <div class="hero-top">
+        <p class="eyebrow">Dompet Muhammad</p>
+        <span class="hero-badge">Bulanan</span>
+      </div>
+      <p class="balance-label">Sisa uang bulan ini</p>
+      <strong class="balance-amount" id="statBalance">Rp0</strong>
+      <p class="balance-sub">Catat uang masuk dan keluar, sisanya biar KeuanganKu yang hitung.</p>
+      <div class="coins" aria-hidden="true"><span>Rp</span><span>¢</span><span>Rp</span></div>
       <div class="month-row">
         <button class="month-btn" type="button" id="prevMonth" aria-label="Bulan sebelumnya">‹</button>
         <label class="month-label"><span class="sr-only">Pilih bulan</span>
@@ -38,9 +43,8 @@
     </section>
 
     <section class="stats" aria-label="Ringkasan bulan ini">
-      <article class="in"><span>Pemasukan</span><strong id="statIn">Rp0</strong></article>
-      <article class="out"><span>Pengeluaran</span><strong id="statOut">Rp0</strong></article>
-      <article class="balance"><span>Sisa bulan ini</span><strong id="statBalance">Rp0</strong></article>
+      <article class="in"><span>↓ Pemasukan</span><strong id="statIn">Rp0</strong></article>
+      <article class="out"><span>↑ Pengeluaran</span><strong id="statOut">Rp0</strong></article>
     </section>
 
     <section class="budget card-box">
