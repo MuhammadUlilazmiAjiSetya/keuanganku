@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2a5b">
+  <meta name="description" content="Catat uang bulanan, pemasukan, dan pengeluaran dengan simpel.">
+  <title>KeuanganKu — Catatan Keuangan Bulanan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KeuanganKu">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="42" height="42">
+      <div><strong>KeuanganKu</strong><span>Keuangan bulanan simpel</span></div>
+    </div>
+    <button id="installBtn" class="install-btn" type="button" hidden>Pasang di Layar Utama</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Halo, Muhammad</p>
+      <h1>Uang bulananmu, tercatat tanpa ribet.</h1>
+      <p>Cukup catat uang masuk dan uang keluar. Sisanya biar KeuanganKu yang hitung.</p>
+      <div class="month-row">
+        <button class="month-btn" type="button" id="prevMonth" aria-label="Bulan sebelumnya">‹</button>
+        <label class="month-label"><span class="sr-only">Pilih bulan</span>
+          <input type="month" id="monthPicker">
+        </label>
+        <button class="month-btn" type="button" id="nextMonth" aria-label="Bulan berikutnya">›</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan bulan ini">
+      <article class="in"><span>Pemasukan</span><strong id="statIn">Rp0</strong></article>
+      <article class="out"><span>Pengeluaran</span><strong id="statOut">Rp0</strong></article>
+      <article class="balance"><span>Sisa bulan ini</span><strong id="statBalance">Rp0</strong></article>
+    </section>
+
+    <section class="budget card-box">
+      <div class="budget-head">
+        <div>
+          <h2>Uang bulanan / anggaran</h2>
+          <p id="budgetText">Belum diatur untuk bulan ini.</p>
+        </div>
+        <button class="btn ghost" type="button" id="budgetBtn">Atur</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="budgetBar"></div></div>
+      <p class="budget-note" id="budgetNote"></p>
+    </section>
+
+    <div class="quick-actions">
+      <button class="btn in-btn" type="button" data-add="in">+ Uang Masuk</button>
+      <button class="btn out-btn" type="button" data-add="out">− Uang Keluar</button>
+    </div>
+
+    <section class="card-box" id="categoryBox" hidden>
+      <h2>Pengeluaran terbesar</h2>
+      <div id="categoryBars"></div>
+    </section>
+
+    <section>
+      <div class="toolbar">
+        <label class="search"><span class="sr-only">Cari catatan</span>
+          <input id="search" type="search" placeholder="Cari catatan atau kategori…">
+        </label>
+        <select id="filter" aria-label="Filter catatan">
+          <option value="all">Semua</option>
+          <option value="in">Pemasukan</option>
+          <option value="out">Pengeluaran</option>
+        </select>
+      </div>
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty" hidden>
+        <strong>Belum ada catatan di bulan ini.</strong>
+        <p>Mulai dari uang bulanan yang masuk, atau pengeluaran pertamamu.</p>
+        <div class="empty-actions">
+          <button class="btn in-btn" type="button" data-add="in">+ Uang Masuk</button>
+          <button class="btn ghost" type="button" id="seedBtn">Isi Contoh</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shortcut-note">
+      <h2>Biar seperti aplikasi di layar utama</h2>
+      <p>Setelah website ini online, buka link-nya di HP lalu pilih <strong>Pasang di Layar Utama</strong> bila tombolnya muncul. Kalau tidak muncul: di Chrome Android ketuk menu <strong>⋮ → Tambahkan ke Layar utama / Instal aplikasi</strong>; di Safari iPhone ketuk <strong>Bagikan → Tambahkan ke Layar Utama</strong>.</p>
+      <p>Data tersimpan di browser perangkat ini, tanpa database dan tanpa login.</p>
+    </section>
+  </main>
+
+  <dialog id="txDialog">
+    <form id="txForm" method="dialog">
+      <div class="dialog-head">
+        <h2 id="txTitle">Tambah Catatan</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Tutup">×</button>
+      </div>
+      <input type="hidden" id="txId">
+      <div class="type-toggle" role="group" aria-label="Jenis catatan">
+        <button type="button" id="typeIn">Uang Masuk</button>
+        <button type="button" id="typeOut">Uang Keluar</button>
+      </div>
+      <label>Nominal (Rp)
+        <input id="txAmount" type="number" inputmode="numeric" min="1" step="1" required placeholder="Contoh: 50000">
+      </label>
+      <div class="quick-amounts" aria-label="Nominal cepat">
+        <button type="button" data-amount="10000">10rb</button>
+        <button type="button" data-amount="20000">20rb</button>
+        <button type="button" data-amount="50000">50rb</button>
+        <button type="button" data-amount="100000">100rb</button>
+      </div>
+      <label>Kategori
+        <select id="txCategory"></select>
+      </label>
+      <label>Tanggal
+        <input id="txDate" type="date" required>
+      </label>
+      <label>Catatan <span class="optional">(boleh kosong)</span>
+        <input id="txNotes" placeholder="Contoh: makan siang, bensin, uang bulanan">
+      </label>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" data-close>Batal</button>
+        <button class="btn primary" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="budgetDialog">
+    <form id="budgetForm" method="dialog">
+      <div class="dialog-head">
+        <h2>Uang Bulanan / Anggaran</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Tutup">×</button>
+      </div>
+      <p class="dialog-text" id="budgetDialogText"></p>
+      <label>Jumlah anggaran bulan ini (Rp)
+        <input id="budgetAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="Contoh: 1500000">
+      </label>
+      <p class="dialog-text">Isi 0 atau kosongkan kalau tidak mau pakai anggaran. Pengeluaran bulan ini akan dibandingkan dengan jumlah ini.</p>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" data-close>Batal</button>
+        <button class="btn primary" type="submit">Simpan Anggaran</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>KeuanganKu · data tersimpan di browser perangkat ini</footer>
+  <script src="app.js"></script>
+</body>
+</html>
